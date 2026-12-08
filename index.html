@@ -869,6 +869,10 @@
   .seg-cta { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--gold); display: flex; align-items: center; gap: 8px; }
   .seg-cta::after { content: '\2192'; transition: transform 0.2s; }
   .seg-card:hover .seg-cta::after { transform: translateX(4px); }
+  .seg-destaque { grid-column: span 2; background: var(--navy) !important; }
+  .seg-destaque .seg-nome { color: #fff; font-size: 1.35rem; }
+  .seg-destaque .seg-desc { color: rgba(255,255,255,0.78); font-size: 0.95rem; max-width: 520px; }
+  @media (max-width: 640px) { .seg-destaque { grid-column: auto; } }
   .seg-mais { text-align: center; font-size: 0.9rem; color: var(--mid); line-height: 1.7; max-width: 680px; margin: 44px auto 0; }
   @media (max-width: 1024px) { .seg-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 640px) { #segmentos { padding: 80px 24px; } .seg-grid { grid-template-columns: 1fr; } }
@@ -1305,6 +1309,11 @@ footer .footer-seg{margin-top:4px!important;padding-top:0!important;border-top:n
       <p class="seg-lead">A VIPS atende empresas de todos os setores na cidade de São Paulo e na Grande São Paulo, de pequenas e médias empresas a grupos com mais de R$ 300 milhões de faturamento por ano. Não atende MEI. Cada setor tem tributo, obrigação e armadilha próprios, e estes são alguns deles.</p>
     </div>
     <div class="seg-grid fade-up">
+      <a href="/contabilidade-para-holdings" class="seg-card seg-destaque">
+        <h3 class="seg-nome">Holdings patrimoniais e sucessão</h3>
+        <p class="seg-desc">Imóveis, aluguéis e a passagem do patrimônio para a próxima geração organizados na pessoa jurídica, com ITCMD, ITBI e doação de quotas calculados antes de abrir.</p>
+        <span class="seg-cta">Holding patrimonial</span>
+      </a>
       <a href="/contabilidade-para-medicos" class="seg-card">
         <h3 class="seg-nome">Saúde</h3>
         <p class="seg-desc">Médicos, dentistas e clínicas. Fator R, equiparação hospitalar, SUP, CNES e DMED no desenho certo, do primeiro CNPJ em diante.</p>
@@ -1354,16 +1363,6 @@ footer .footer-seg{margin-top:4px!important;padding-top:0!important;border-top:n
         <h3 class="seg-nome">Educação</h3>
         <p class="seg-desc">Escolas e cursos com imposto só sobre a mensalidade recebida e folha de professores dentro da convenção.</p>
         <span class="seg-cta">Contabilidade para escolas</span>
-      </a>
-      <a href="/contabilidade-para-terceiro-setor" class="seg-card">
-        <h3 class="seg-nome">Terceiro setor</h3>
-        <p class="seg-desc">ONGs, associações e igrejas com imunidade e isenção sustentadas por escrituração pela ITG 2002.</p>
-        <span class="seg-cta">Contabilidade para terceiro setor</span>
-      </a>
-      <a href="/contabilidade-para-holdings" class="seg-card">
-        <h3 class="seg-nome">Holdings patrimoniais</h3>
-        <p class="seg-desc">Imóveis, aluguéis e sucessão organizados na pessoa jurídica, com a conta feita antes de abrir.</p>
-        <span class="seg-cta">Holding patrimonial</span>
       </a>
     </div>
     <p class="seg-mais">Seu setor não está aqui? A VIPS atende empresas de muitos outros segmentos. <a href="#contato" style="color:var(--navy); text-decoration:underline; text-underline-offset:3px;">Conte qual é o seu setor</a>.</p>
@@ -1886,7 +1885,7 @@ footer .footer-seg{margin-top:4px!important;padding-top:0!important;border-top:n
     <a href="/privacidade">Privacidade</a>
   </div>
   <div class="footer-copy"><p class="footer-social" style="margin:0 0 8px"><a href="https://www.linkedin.com/company/vipscontabilidade/" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.62);text-decoration:none">LinkedIn</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/vipscontabilidade/" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.62);text-decoration:none">Instagram</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/vipscontabilidadesp" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.62);text-decoration:none">Facebook</a></p>© 1995–2026 VIPS Contabilidade. Todos os direitos reservados.</div>
-<p class="footer-serv" style="margin:0 0 6px;line-height:1.9">Serviços: <a href="/contabilidade-empresarial" style="color:rgba(255,255,255,0.62);text-decoration:none">Contabilidade empresarial</a> &nbsp;·&nbsp; <a href="/escrita-fiscal" style="color:rgba(255,255,255,0.62);text-decoration:none">Escrita fiscal</a> &nbsp;·&nbsp; <a href="/departamento-pessoal" style="color:rgba(255,255,255,0.62);text-decoration:none">Departamento pessoal</a> &nbsp;·&nbsp; <a href="/assessoria-societaria" style="color:rgba(255,255,255,0.62);text-decoration:none">Abertura e alteração de empresa</a> &nbsp;·&nbsp; <a href="/planejamento-tributario" style="color:rgba(255,255,255,0.62);text-decoration:none">Planejamento tributário</a></p><p class="footer-seg" style="flex-basis:100%;order:10;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.7rem;color:rgba(255,255,255,0.38);letter-spacing:0.06em;line-height:1.9;text-align:center">Contabilidade para: <a href="/contabilidade-para-medicos" style="color:rgba(255,255,255,0.62);text-decoration:none">Médicos e clínicas</a> &nbsp;·&nbsp; <a href="/contabilidade-para-servicos-profissionais" style="color:rgba(255,255,255,0.62);text-decoration:none">Advogados, engenheiros e consultores</a> &nbsp;·&nbsp; <a href="/contabilidade-para-tecnologia" style="color:rgba(255,255,255,0.62);text-decoration:none">Tecnologia</a> &nbsp;·&nbsp; <a href="/contabilidade-para-agencias" style="color:rgba(255,255,255,0.62);text-decoration:none">Agências</a> &nbsp;·&nbsp; <a href="/contabilidade-para-comercio" style="color:rgba(255,255,255,0.62);text-decoration:none">Comércio</a> &nbsp;·&nbsp; <a href="/contabilidade-para-industria" style="color:rgba(255,255,255,0.62);text-decoration:none">Indústria</a> &nbsp;·&nbsp; <a href="/contabilidade-para-construtoras" style="color:rgba(255,255,255,0.62);text-decoration:none">Construtoras</a> &nbsp;·&nbsp; <a href="/contabilidade-para-restaurantes" style="color:rgba(255,255,255,0.62);text-decoration:none">Restaurantes</a> &nbsp;·&nbsp; <a href="/contabilidade-para-transportadoras" style="color:rgba(255,255,255,0.62);text-decoration:none">Transportadoras</a> &nbsp;·&nbsp; <a href="/contabilidade-para-escolas" style="color:rgba(255,255,255,0.62);text-decoration:none">Escolas</a> &nbsp;·&nbsp; <a href="/contabilidade-para-holdings" style="color:rgba(255,255,255,0.62);text-decoration:none">Holdings</a> &nbsp;·&nbsp; <a href="/contabilidade-para-terceiro-setor" style="color:rgba(255,255,255,0.62);text-decoration:none">Terceiro setor</a></p>
+<p class="footer-serv" style="margin:0 0 6px;line-height:1.9">Serviços: <a href="/contabilidade-empresarial" style="color:rgba(255,255,255,0.62);text-decoration:none">Contabilidade empresarial</a> &nbsp;·&nbsp; <a href="/escrita-fiscal" style="color:rgba(255,255,255,0.62);text-decoration:none">Escrita fiscal</a> &nbsp;·&nbsp; <a href="/departamento-pessoal" style="color:rgba(255,255,255,0.62);text-decoration:none">Departamento pessoal</a> &nbsp;·&nbsp; <a href="/assessoria-societaria" style="color:rgba(255,255,255,0.62);text-decoration:none">Abertura e alteração de empresa</a> &nbsp;·&nbsp; <a href="/planejamento-tributario" style="color:rgba(255,255,255,0.62);text-decoration:none">Planejamento tributário</a></p><p class="footer-seg" style="flex-basis:100%;order:10;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.7rem;color:rgba(255,255,255,0.38);letter-spacing:0.06em;line-height:1.9;text-align:center">Contabilidade para: <a href="/contabilidade-para-medicos" style="color:rgba(255,255,255,0.62);text-decoration:none">Médicos e clínicas</a> &nbsp;·&nbsp; <a href="/contabilidade-para-servicos-profissionais" style="color:rgba(255,255,255,0.62);text-decoration:none">Advogados, engenheiros e consultores</a> &nbsp;·&nbsp; <a href="/contabilidade-para-tecnologia" style="color:rgba(255,255,255,0.62);text-decoration:none">Tecnologia</a> &nbsp;·&nbsp; <a href="/contabilidade-para-agencias" style="color:rgba(255,255,255,0.62);text-decoration:none">Agências</a> &nbsp;·&nbsp; <a href="/contabilidade-para-comercio" style="color:rgba(255,255,255,0.62);text-decoration:none">Comércio</a> &nbsp;·&nbsp; <a href="/contabilidade-para-industria" style="color:rgba(255,255,255,0.62);text-decoration:none">Indústria</a> &nbsp;·&nbsp; <a href="/contabilidade-para-construtoras" style="color:rgba(255,255,255,0.62);text-decoration:none">Construtoras</a> &nbsp;·&nbsp; <a href="/contabilidade-para-restaurantes" style="color:rgba(255,255,255,0.62);text-decoration:none">Restaurantes</a> &nbsp;·&nbsp; <a href="/contabilidade-para-transportadoras" style="color:rgba(255,255,255,0.62);text-decoration:none">Transportadoras</a> &nbsp;·&nbsp; <a href="/contabilidade-para-escolas" style="color:rgba(255,255,255,0.62);text-decoration:none">Escolas</a> &nbsp;·&nbsp; <a href="/contabilidade-para-holdings" style="color:rgba(255,255,255,0.62);text-decoration:none">Holdings</a></p>
 </footer>
 
 <!-- LEAD CAPTURE MODAL -->
