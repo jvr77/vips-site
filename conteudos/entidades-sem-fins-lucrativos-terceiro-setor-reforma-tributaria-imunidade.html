@@ -604,5 +604,19 @@ document.addEventListener('click', function (e) {
 
 
 
+<!-- vips-origem -->
+<script>
+(function(){try{
+var k='vips_origem',p=new URLSearchParams(location.search),s=null;
+try{s=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+var novo={};['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(n){var v=p.get(n);if(v)novo[n]=v.slice(0,100)});
+if(Object.keys(novo).length||!s){var r='';try{if(document.referrer&&new URL(document.referrer).hostname!==location.hostname)r=document.referrer.slice(0,200)}catch(e){}
+s=Object.assign({landing:location.pathname,referrer:r,data:new Date().toISOString().slice(0,10)},novo);try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
+window.vipsOrigem=s;
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');if(!a||a.dataset.vipsRef)return;
+var src=s.gclid?'Google Ads':(s.utm_source?s.utm_source+(s.utm_campaign?' / '+s.utm_campaign:''):'');if(!src)return;
+var u=new URL(a.href);u.searchParams.set('text',(u.searchParams.get('text')||'')+'\n\nRef.: '+src);a.href=u.toString();a.dataset.vipsRef='1'},true);
+}catch(e){}})();
+</script>
 </body>
 </html>

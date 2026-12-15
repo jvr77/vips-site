@@ -1895,9 +1895,17 @@ footer .footer-seg{margin-top:4px!important;padding-top:0!important;border-top:n
     <h3>Conte a situação da sua empresa</h3>
     <p class="modal-sub">Com esses dados a gente avalia se faz sentido conversar. Se fizer, retornamos em até 1 dia útil para marcar uma conversa de 45 a 60 minutos, sem custo. A proposta só vem depois da análise.</p>
     <div id="leadForm">
-      <form name="enquadramento" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleLeadSubmit(event)">
+      <form name="enquadramento" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" onsubmit="handleLeadSubmit(event)">
         <input type="hidden" name="form-name" value="enquadramento" />
         <p style="display:none"><input name="bot-field" /></p>
+        <input type="hidden" name="origem_landing" />
+        <input type="hidden" name="origem_referrer" />
+        <input type="hidden" name="utm_source" />
+        <input type="hidden" name="utm_medium" />
+        <input type="hidden" name="utm_campaign" />
+        <input type="hidden" name="utm_term" />
+        <input type="hidden" name="gclid" />
+        <input type="hidden" name="pagina_envio" />
         <div class="form-group">
           <label>Nome completo</label>
           <input type="text" name="nome" placeholder="Seu nome" required />
@@ -1940,6 +1948,7 @@ footer .footer-seg{margin-top:4px!important;padding-top:0!important;border-top:n
           <label>O que você quer resolver</label>
           <textarea name="objetivo" rows="3" required placeholder="Ex: pagar o imposto certo, trocar de contador, abrir uma holding..."></textarea>
         </div>
+        <div data-netlify-recaptcha="true" style="margin:4px 0 14px"></div>
         <button type="submit" class="btn-submit">Pedir a análise da minha empresa</button>
         <p style="font-size:0.75rem; line-height:1.5; margin-top:12px; opacity:0.7;">Usamos esses dados só para retornar o seu contato. Veja a <a href="/privacidade" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Política de Privacidade</a>.</p>
       </form>
@@ -1956,20 +1965,28 @@ footer .footer-seg{margin-top:4px!important;padding-top:0!important;border-top:n
 function handleLeadSubmit(e) {
   e.preventDefault();
   const form = e.target;
+  const cap = form.querySelector('[name="g-recaptcha-response"]');
+  if (cap && !cap.value) { alert('Marque a verificação "Não sou um robô" antes de enviar.'); return; }
+  const o = window.vipsOrigem || {};
+  const set = (n, v) => { const el = form.querySelector('[name="' + n + '"]'); if (el) el.value = v || ''; };
+  set('origem_landing', o.landing); set('origem_referrer', o.referrer);
+  ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(n => set(n, o[n]));
+  set('pagina_envio', location.pathname + location.hash);
   const data = new FormData(form);
   fetch('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(data).toString()
   })
-  .then(() => {
+  .then(res => {
+    if (!res.ok) throw new Error('envio recusado');
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'generate_lead', { form_name: 'enquadramento', faturamento: data.get('faturamento') || '' });
     }
     document.getElementById('leadForm').style.display = 'none';
     document.getElementById('leadSuccess').style.display = 'block';
   })
-  .catch(() => alert('Erro ao enviar. Tente novamente.'));
+  .catch(() => { alert('Não foi possível enviar. Confira a verificação e tente de novo.'); if (window.grecaptcha) try { grecaptcha.reset(); } catch (e) {} });
 }
 </script>
 
@@ -2092,6 +2109,20 @@ function reset(){if(timer)clearInterval(timer);if(!reduz)timer=setInterval(funct
 ['mouseleave','focusout'].forEach(function(e){t.addEventListener(e,function(){parado=false;});});
 t.addEventListener('touchend',function(){setTimeout(function(){parado=false;},8000);},{passive:true});
 reset();})();
+</script>
+<!-- vips-origem -->
+<script>
+(function(){try{
+var k='vips_origem',p=new URLSearchParams(location.search),s=null;
+try{s=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+var novo={};['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(n){var v=p.get(n);if(v)novo[n]=v.slice(0,100)});
+if(Object.keys(novo).length||!s){var r='';try{if(document.referrer&&new URL(document.referrer).hostname!==location.hostname)r=document.referrer.slice(0,200)}catch(e){}
+s=Object.assign({landing:location.pathname,referrer:r,data:new Date().toISOString().slice(0,10)},novo);try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
+window.vipsOrigem=s;
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');if(!a||a.dataset.vipsRef)return;
+var src=s.gclid?'Google Ads':(s.utm_source?s.utm_source+(s.utm_campaign?' / '+s.utm_campaign:''):'');if(!src)return;
+var u=new URL(a.href);u.searchParams.set('text',(u.searchParams.get('text')||'')+'\n\nRef.: '+src);a.href=u.toString();a.dataset.vipsRef='1'},true);
+}catch(e){}})();
 </script>
 </body>
 </html>
